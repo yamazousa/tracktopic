@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Track Topic — Boletim de notícias verificadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="wire-bg" aria-hidden="true"></div>
+
+  <main class="page">
+
+    <header class="masthead">
+      <div class="masthead__mark">
+        <span class="masthead__dot"></span>
+        <span class="masthead__eyebrow">Edição a cada 12 horas</span>
+      </div>
+      <h1 class="masthead__title">Track Topic</h1>
+      <p class="masthead__subtitle">
+        Boletins de notícias verificadas, direto no seu WhatsApp.
+        Só fontes de imprensa confiáveis.
+      </p>
+    </header>
+
+    <section class="board">
+
+      <!-- Ticket / stub: proxima edicao -->
+      <div class="ticket">
+        <div class="ticket__row">
+          <span class="ticket__label">Nº do boletim</span>
+          <span class="ticket__value" id="ticketNumber">--</span>
+        </div>
+        <div class="ticket__row">
+          <span class="ticket__label">Próxima edição</span>
+          <span class="ticket__value ticket__value--mono" id="nextEdition">--:--:--</span>
+        </div>
+        <div class="ticket__row">
+          <span class="ticket__label">Fontes</span>
+          <span class="ticket__value">G1 · Folha · UOL · Agência Brasil · CNN</span>
+        </div>
+        <div class="ticket__perforation" aria-hidden="true"></div>
+        <div class="ticket__stub">
+          <span class="ticket__stub-text">Track Topic · BOLETIM VERIFICADO</span>
+          <span class="ticket__pulse"></span>
+        </div>
+      </div>
+
+      <!-- Formulario de cadastro -->
+      <form class="signup" id="signupForm" novalidate>
+        <h2 class="signup__title">Receber boletins</h2>
+        <p class="signup__hint">Cadastre seu WhatsApp. É grátis, e você pode sair quando quiser.</p>
+
+        <label class="field">
+          <span class="field__label">Nome <span class="field__optional">(opcional)</span></span>
+          <input type="text" id="name" name="name" placeholder="Como podemos te chamar?" autocomplete="name" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">WhatsApp</span>
+          <div class="field__phone">
+            <span class="field__ddi">+55</span>
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="11 99999-9999" required
+                   autocomplete="tel" inputmode="numeric" />
+          </div>
+        </label>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span>Cadastrar número</span>
+        </button>
+
+        <p class="signup__status" id="statusMsg" role="status" aria-live="polite"></p>
+      </form>
+
+    </section>
+
+    <footer class="footer">
+      <p>Track Topic não substitui a leitura completa das matérias — cada boletim traz o link direto da fonte original.</p>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
